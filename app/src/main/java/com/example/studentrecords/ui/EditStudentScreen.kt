@@ -10,12 +10,24 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.example.studentrecords.StudentViewModel
+import com.example.studentrecords.data.Student
 
 @Composable
 fun EditStudentScreen(viewModel: StudentViewModel, studentId: Int, onDone: () -> Unit) {
     var name by remember { mutableStateOf("") }
     var course by remember { mutableStateOf("") }
     var yearText by remember { mutableStateOf("") }
+    var student by remember { mutableStateOf<Student?>(null) }
+
+    LaunchedEffect(studentId) {
+        val s = viewModel.getStudent(studentId)
+        if (s != null) {
+            student = s
+            name = s.name
+            course = s.course
+            yearText = s.yearLevel.toString()
+        }
+    }
 
     Column(
         modifier = Modifier
