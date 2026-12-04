@@ -16,6 +16,7 @@ private val LightColors = lightColorScheme(
     onSurface = LightOnBackground,
     error = LightError
 )
+
 private val DarkColors = darkColorScheme(
     primary = DarkPrimary,
     onPrimary = DarkOnPrimary,
