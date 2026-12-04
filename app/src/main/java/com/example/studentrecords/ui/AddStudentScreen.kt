@@ -25,7 +25,9 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.studentrecords.StudentViewModel
+import com.example.studentrecords.data.Student
 import com.example.studentrecords.ui.theme.StudentRecordsTheme
+import com.example.studentrecords.util.validateStudent
 
 @Composable
 fun AddStudentScreen(viewModel: StudentViewModel, onDone: () -> Unit) {
@@ -39,10 +41,33 @@ fun AddStudentScreen(viewModel: StudentViewModel, onDone: () -> Unit) {
         course = course,
         yearText = yearText,
         errorMessage = errorMessage,
-        onNameChange = { name = it },
-        onCourseChange = { course = it },
-        onYearChange = { yearText = it },
-        onSaveClick = { /* Wired in next commit */ },
+        onNameChange = {
+            name = it
+            errorMessage = null
+        },
+        onCourseChange = {
+            course = it
+            errorMessage = null
+        },
+        onYearChange = {
+            yearText = it
+            errorMessage = null
+        },
+        onSaveClick = {
+            val error = validateStudent(name, course, yearText)
+            if (error != null) {
+                errorMessage = error
+            } else {
+                viewModel.addStudent(
+                    Student(
+                        name = name.trim(),
+                        course = course.trim(),
+                        yearLevel = yearText.trim().toInt()
+                    )
+                )
+                onDone()
+            }
+        },
         onCancelClick = onDone
     )
 }
